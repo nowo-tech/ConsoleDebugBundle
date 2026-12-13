@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
+- [[1.3.1] - 2026-12-13](#131---2026-12-13)
 - [[1.3.0] - 2026-11-13](#130---2026-11-13)
 - [[1.2.5] - 2026-11-12](#125---2026-11-12)
 - [[1.2.4] - 2026-11-11](#124---2026-11-11)
@@ -35,6 +36,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-13
+
 ### Changed
 
 - PHP 8.6 and Symfony 8.2 support in CI (both stable, no allowed failures): `composer.json` allows PHP below 8.7 (was below 8.6) and `.github/workflows/forward-compat.yml` runs PHP 8.6 / Symfony 8.1 and PHP 8.5 / Symfony 8.2 cells.
@@ -43,6 +46,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README: Tests and coverage marks TS/JS and Python as N/A (REQ-TEST-007)
 - CI: Dependabot npm updates for `demo/symfony8` (REQ-GH-002)
 - Demo: Symfony 8.2.
+
+[1.3.1]: https://github.com/nowo-tech/ConsoleDebugBundle/releases/tag/v1.3.1
 
 ## [1.3.0] - 2026-11-13
 
