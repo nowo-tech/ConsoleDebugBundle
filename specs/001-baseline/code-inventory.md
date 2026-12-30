@@ -2,7 +2,7 @@
 
 **Baseline spec**: [`spec.md`](spec.md)  
 **Package**: `nowo-tech/console-debug-bundle`  
-**Last audited**: 2026-11-16
+**Last audited**: 2026-12-30
 
 100% inventory of production files under `src/` (PHP and YAML) plus the bundle class `NowoConsoleDebugBundle.php`, which lives at the repository root (PSR-4 root). Every file maps to at least one FR-* in the baseline product spec.
 
@@ -99,4 +99,4 @@
 | Resources (non-PHP) | 3 | 3 |
 | **Total production sources** | **27** | **27** |
 
-Audit command (production count): `git ls-files src | wc -l` → **26**, plus the root `NowoConsoleDebugBundle.php` = **27** (2026-11-16).
+Audit command (production count): `git ls-files src | wc -l` → **26**, plus the root `NowoConsoleDebugBundle.php` = **27** (2026-12-30).

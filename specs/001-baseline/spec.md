@@ -1,8 +1,9 @@
 # Console Debug Bundle — Baseline product specification
 
 **Package**: `nowo-tech/console-debug-bundle`  
-**Last audited**: 2026-07-24  
-**Inventory**: [`code-inventory.md`](code-inventory.md)
+**Last audited**: 2026-12-30  
+**Inventory**: [`code-inventory.md`](code-inventory.md)  
+**Integrator specification**: [`docs/SPEC-DRIVEN-DEVELOPMENT.md`](../../docs/SPEC-DRIVEN-DEVELOPMENT.md) (integrator docs: [installation](../../docs/INSTALLATION.md), [configuration](../../docs/CONFIGURATION.md), [usage](../../docs/USAGE.md))
 
 ## Overview
 
@@ -24,31 +25,31 @@ Console Debug Bundle provides **`cdbg()`**, a production-safe alternative to `dd
 
 ## User scenarios
 
-### US-01 — Authorized debugger in production
+### US-01 — Authorized debugger in production (P1)
 
 **Given** a user with `ROLE_CONSOLE_DEBUG`  
 **When** they load an HTML page where code called `cdbg($data)`  
 **Then** DevTools console shows grouped output with file, line, and `$data`.
 
-### US-02 — Anonymous or unauthorized user
+### US-02 — Anonymous or unauthorized user (P1)
 
 **Given** a user without the configured role  
 **When** `cdbg()` is called during the request  
 **Then** no data is collected and no script is injected.
 
-### US-03 — Custom gate
+### US-03 — Custom gate (P2)
 
 **Given** `gate_service` pointing to a custom implementation  
 **When** the custom gate returns false (e.g. missing query flag)  
 **Then** `cdbg()` is ignored for that request.
 
-### US-04 — Twig tag multitarget
+### US-04 — Twig tag multitarget (P2)
 
 **Given** a template with `{% cdbg user, roles %}`  
 **When** an authorized user renders the page  
 **Then** the console entry includes named keys for each expression.
 
-### US-05 — FrankenPHP worker request boundary
+### US-05 — FrankenPHP worker request boundary (P1)
 
 **Given** FrankenPHP worker mode  
 **When** request A collected debug entries and request B starts  
@@ -60,9 +61,21 @@ Console Debug Bundle provides **`cdbg()`**, a production-safe alternative to `dd
 - Injecting debug output into JSON/API responses.
 - Persisting debug history server-side.
 
+## Key entities
+
+- **`ConsoleDebugEntry`**: one recorded call, with file, line, optional label and normalised variables.
+- **`ConsoleDebugRegistry`**: the entries of the current request.
+- **Gate** (`ConsoleDebugGateInterface`): decides whether entries are collected for the request.
+
+## Assumptions
+
+- The host application authenticates users with Symfony Security when the role check is used.
+- Output appears only on HTML main responses, in the browser developer console.
+- Twig is installed when the Twig function or tag is used.
+
 ## Success criteria
 
-- **SC-001**: **27/27** production files mapped in [`code-inventory.md`](code-inventory.md): 26 under `src/` plus the root bundle class (audited 2026-11-16).
+- **SC-001**: **27/27** production files mapped in [`code-inventory.md`](code-inventory.md): 26 under `src/` plus the root bundle class (audited 2026-12-30).
 - **SC-002**: Non-HTML responses are left unmodified (FR-06), proven by `ConsoleDebugResponseSubscriberTest`.
 - **SC-003**: Registry entries never leak across requests in FrankenPHP worker mode (FR-08, FR-09), proven by the reset and holder tests.
 - **SC-004**: PHPUnit, PHPStan (with the FrankenPHP rulesets) and PHP-CS-Fixer pass in CI.
@@ -74,7 +87,7 @@ composer test              # PHPUnit
 composer cs-check          # PHP-CS-Fixer (dry run)
 composer phpstan           # PHPStan
 make release-check         # full pre-release gate (Docker)
-git ls-files src | wc -l   # 23 (+ root bundle class) must match the inventory total (SC-001)
+git ls-files src | wc -l   # 26 (+ root bundle class) must match the inventory total (SC-001)
 ```
 
 ## Traceability
